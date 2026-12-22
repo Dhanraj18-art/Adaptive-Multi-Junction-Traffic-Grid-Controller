@@ -1,0 +1,66 @@
+vlib work
+# ** Error: (vlib-35) Failed to create directory "work".
+# Permission denied. (errno = EACCES)
+cd "C:/Users/dhanr/OneDrive/Desktop/AMTGC"
+vlib work
+vlog rtl/generic_timer.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 13:06:47 on Dec 22,2026
+# vlog -reportprogress 300 rtl/generic_timer.v 
+# -- Compiling module generic_timer
+# 
+# Top level modules:
+# 	generic_timer
+# End time: 13:06:47 on Dec 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vlog rtl/generic_timer.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 13:10:07 on Dec 22,2026
+# vlog -reportprogress 300 rtl/generic_timer.v 
+# -- Compiling module generic_timer
+# 
+# Top level modules:
+# 	generic_timer
+# End time: 13:10:07 on Dec 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vlog tb/tb_generic_timer.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 13:10:22 on Dec 22,2026
+# vlog -reportprogress 300 tb/tb_generic_timer.v 
+# -- Compiling module tb_generic_timer
+# 
+# Top level modules:
+# 	tb_generic_timer
+# End time: 13:10:22 on Dec 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vsim work.tb_generic_timer
+# vsim work.tb_generic_timer 
+# Start time: 13:10:29 on Dec 22,2026
+# Loading work.tb_generic_timer
+# Loading work.generic_timer
+add wave -position insertpoint  \
+sim:/tb_generic_timer/active8
+add wave -position end  sim:/tb_generic_timer/start4
+add wave -position end  sim:/tb_generic_timer/start8
+add wave -position insertpoint sim:/tb_generic_timer/*
+run -all
+# --------------------------------
+#  GENERIC TIMER TESTBENCH STARTED
+# --------------------------------
+# TEST 1: Testing 4, 8 and 12-bit timers
+# PASS: 4-bit timer completed after 3 cycles
+# PASS: 8-bit timer completed after 5 cycles
+# PASS: 12-bit timer completed after 9 cycles
+# TEST 2: Testing zero target
+# PASS: Zero target completed immediately
+# TEST 3: Reset during counting
+# PASS: Reset cleared active timer
+# TEST 4: Timer restart
+# PASS: Timer restarted and completed correctly
+# --------------------------------
+#  ALL GENERIC TIMER TESTS PASSED
+# --------------------------------
+# ** Note: $finish    : tb/tb_generic_timer.v(219)
+#    Time: 216 ns  Iteration: 0  Instance: /tb_generic_timer
+# End time: 13:14:53 on Dec 22,2026, Elapsed time: 0:04:24
+# Errors: 0, Warnings: 0
